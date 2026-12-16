@@ -2,3 +2,6 @@ node_modules/
 dist/
 .DS_Store
 *.local
+mcd-mld-studio.json
+mcd-mld-studio.json.tmp
+mcd-mld-studio

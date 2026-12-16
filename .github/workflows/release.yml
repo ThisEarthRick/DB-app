@@ -1,0 +1,36 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install zip
+        run: sudo apt-get update && sudo apt-get install -y zip
+
+      - name: Build release archives
+        run: ./scripts/package-release.sh
+
+      - name: Upload archives to GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/release/mcd-mld-studio-linux.tar.gz
+            dist/release/mcd-mld-studio-macos.zip
+            dist/release/mcd-mld-studio-windows.zip
+          fail_on_unmatched_files: true

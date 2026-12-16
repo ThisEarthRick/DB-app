@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MCD/MLD Studio
+Comment=Modélisation de bases de données : MCD, MLD et script SQL
+Exec=mcd-mld-studio %f
+Icon=mcd-mld-studio
+Terminal=false
+Categories=Development;Database;
+MimeType=application/x-mcd-mld-loo;application/sql;
+StartupNotify=true

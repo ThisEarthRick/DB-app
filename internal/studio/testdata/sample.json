@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "name": "Boutique",
+  "entities": [
+    {
+      "id": "e_client",
+      "kind": "entity",
+      "name": "Client",
+      "x": 0,
+      "y": 0,
+      "attributes": [
+        {
+          "id": "a_id",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "a_nom",
+          "name": "nom",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "120"
+        },
+        {
+          "id": "a_prenom",
+          "name": "prenom",
+          "type": "varchar",
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "120"
+        },
+        {
+          "id": "a_email",
+          "name": "email",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": true,
+          "autoIncrement": false,
+          "size": "190"
+        },
+        {
+          "id": "a_date",
+          "name": "date_inscription",
+          "type": "date",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        }
+      ]
+    },
+    {
+      "id": "e_commande",
+      "kind": "entity",
+      "name": "Commande",
+      "x": 0,
+      "y": 0,
+      "attributes": [
+        {
+          "id": "a_cid",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "a_num",
+          "name": "numero",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": true,
+          "autoIncrement": false,
+          "size": "32"
+        },
+        {
+          "id": "a_dc",
+          "name": "date_commande",
+          "type": "datetime",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        },
+        {
+          "id": "a_st",
+          "name": "statut",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "20"
+        },
+        {
+          "id": "a_total",
+          "name": "total",
+          "type": "decimal",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "10,2"
+        }
+      ]
+    },
+    {
+      "id": "e_produit",
+      "kind": "entity",
+      "name": "Produit",
+      "x": 0,
+      "y": 0,
+      "attributes": [
+        {
+          "id": "a_pid",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "a_ref",
+          "name": "reference",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": true,
+          "autoIncrement": false,
+          "size": "40"
+        },
+        {
+          "id": "a_lib",
+          "name": "libelle",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "160"
+        },
+        {
+          "id": "a_prix",
+          "name": "prix",
+          "type": "decimal",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "10,2"
+        },
+        {
+          "id": "a_stock",
+          "name": "stock",
+          "type": "integer",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        },
+        {
+          "id": "a_actif",
+          "name": "actif",
+          "type": "boolean",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        }
+      ]
+    },
+    {
+      "id": "e_categorie",
+      "kind": "entity",
+      "name": "Categorie",
+      "x": 0,
+      "y": 0,
+      "attributes": [
+        {
+          "id": "a_ktid",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "a_knom",
+          "name": "nom",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": true,
+          "autoIncrement": false,
+          "size": "80"
+        },
+        {
+          "id": "a_kdesc",
+          "name": "description",
+          "type": "text",
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "autoIncrement": false
+        }
+      ]
+    },
+    {
+      "id": "e_adresse",
+      "kind": "entity",
+      "name": "Adresse",
+      "x": 0,
+      "y": 0,
+      "attributes": [
+        {
+          "id": "a_aid",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "a_rue",
+          "name": "rue",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "160"
+        },
+        {
+          "id": "a_cp",
+          "name": "code_postal",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "10"
+        },
+        {
+          "id": "a_ville",
+          "name": "ville",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "80"
+        },
+        {
+          "id": "a_pays",
+          "name": "pays",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "80"
+        }
+      ]
+    }
+  ],
+  "associations": [
+    {
+      "id": "as_passer",
+      "kind": "association",
+      "name": "Passer",
+      "x": 0,
+      "y": 0,
+      "links": [
+        {
+          "entityId": "e_client",
+          "cardinality": "0,n"
+        },
+        {
+          "entityId": "e_commande",
+          "cardinality": "1,1"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "id": "as_contenir",
+      "kind": "association",
+      "name": "Contenir",
+      "x": 0,
+      "y": 0,
+      "links": [
+        {
+          "entityId": "e_commande",
+          "cardinality": "1,n"
+        },
+        {
+          "entityId": "e_produit",
+          "cardinality": "0,n"
+        }
+      ],
+      "attributes": [
+        {
+          "id": "a_qte",
+          "name": "quantite",
+          "type": "integer",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        },
+        {
+          "id": "a_pu",
+          "name": "prix_unitaire",
+          "type": "decimal",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "10,2"
+        }
+      ]
+    },
+    {
+      "id": "as_classer",
+      "kind": "association",
+      "name": "Classer",
+      "x": 0,
+      "y": 0,
+      "links": [
+        {
+          "entityId": "e_categorie",
+          "cardinality": "0,n"
+        },
+        {
+          "entityId": "e_produit",
+          "cardinality": "1,1"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "id": "as_livrer",
+      "kind": "association",
+      "name": "Livrer",
+      "x": 0,
+      "y": 0,
+      "links": [
+        {
+          "entityId": "e_commande",
+          "cardinality": "1,1"
+        },
+        {
+          "entityId": "e_adresse",
+          "cardinality": "1,n"
+        }
+      ],
+      "attributes": []
+    }
+  ],
+  "inheritances": [],
+  "notes": [
+    {
+      "id": "n_note",
+      "kind": "note",
+      "x": 0,
+      "y": 0,
+      "text": "Contenir est une association porteuse : ses attributs (quantite, prix_unitaire) rejoignent la table de liaison."
+    }
+  ]
+}

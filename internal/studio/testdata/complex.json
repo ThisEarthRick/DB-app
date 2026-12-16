@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "name": "Parité test",
+  "entities": [
+    {
+      "id": "e1",
+      "kind": "entity",
+      "name": "Parent",
+      "x": 10,
+      "y": 20,
+      "attributes": [
+        {
+          "id": "a1",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "a2",
+          "name": "nom",
+          "type": "varchar",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "120"
+        },
+        {
+          "id": "a3",
+          "name": "tarif",
+          "type": "decimal",
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "1 2"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "kind": "entity",
+      "name": "Fille A",
+      "x": 300,
+      "y": 40,
+      "attributes": [
+        {
+          "id": "b1",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        },
+        {
+          "id": "b2",
+          "name": "detail",
+          "type": "text",
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "autoIncrement": false
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "kind": "entity",
+      "name": "Fille B",
+      "x": 500,
+      "y": 80,
+      "attributes": [
+        {
+          "id": "c1",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "kind": "entity",
+      "name": "Cle composee",
+      "x": 800,
+      "y": 90,
+      "attributes": [
+        {
+          "id": "d1",
+          "name": "code",
+          "type": "varchar",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false,
+          "size": "36"
+        },
+        {
+          "id": "d2",
+          "name": "annee",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        },
+        {
+          "id": "d3",
+          "name": "cle",
+          "type": "uuid",
+          "primary": false,
+          "nullable": false,
+          "unique": true,
+          "autoIncrement": false,
+          "size": "ignored"
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "kind": "entity",
+      "name": "Variante",
+      "x": 900,
+      "y": 300,
+      "attributes": [
+        {
+          "id": "f1",
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": true
+        }
+      ]
+    }
+  ],
+  "associations": [
+    {
+      "id": "as1",
+      "kind": "association",
+      "name": "Lien multiple",
+      "x": 400,
+      "y": 300,
+      "links": [
+        {
+          "entityId": "e4",
+          "cardinality": "0,n"
+        },
+        {
+          "entityId": "e2",
+          "cardinality": "1,1"
+        },
+        {
+          "entityId": "e5",
+          "cardinality": "0,n"
+        }
+      ],
+      "attributes": [
+        {
+          "id": "g1",
+          "name": "quantite",
+          "type": "integer",
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "autoIncrement": false
+        }
+      ]
+    },
+    {
+      "id": "as2",
+      "kind": "association",
+      "name": "Un pour un",
+      "x": 200,
+      "y": 350,
+      "links": [
+        {
+          "entityId": "e4",
+          "cardinality": "1,1"
+        },
+        {
+          "entityId": "e5",
+          "cardinality": "1,1"
+        }
+      ],
+      "attributes": []
+    },
+    {
+      "id": "as3",
+      "kind": "association",
+      "name": "Portee",
+      "x": 100,
+      "y": 400,
+      "links": [
+        {
+          "entityId": "e2",
+          "cardinality": "0,1"
+        },
+        {
+          "entityId": "e3",
+          "cardinality": "1,n"
+        }
+      ],
+      "attributes": [
+        {
+          "id": "g2",
+          "name": "commentaire",
+          "type": "text",
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "autoIncrement": false
+        }
+      ]
+    },
+    {
+      "id": "as4",
+      "kind": "association",
+      "name": "Vers abstrait",
+      "x": 50,
+      "y": 500,
+      "links": [
+        {
+          "entityId": "e1",
+          "cardinality": "1,1"
+        },
+        {
+          "entityId": "e4",
+          "cardinality": "0,n"
+        }
+      ],
+      "attributes": []
+    }
+  ],
+  "inheritances": [
+    {
+      "id": "i1",
+      "kind": "inheritance",
+      "name": "Heritage",
+      "x": 200,
+      "y": 200,
+      "parentId": "e1",
+      "childIds": [
+        "e2",
+        "e3"
+      ],
+      "total": true,
+      "exclusive": true
+    },
+    {
+      "id": "i2",
+      "kind": "inheritance",
+      "name": "Partiel",
+      "x": 600,
+      "y": 200,
+      "parentId": "e4",
+      "childIds": [
+        "e5"
+      ],
+      "total": false,
+      "exclusive": true
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "kind": "note",
+      "x": 5,
+      "y": 7,
+      "text": "Une note assez longue pour compter plusieurs lignes dans le calcul de la hauteur de la carte."
+    }
+  ]
+}

@@ -1,0 +1,423 @@
+{
+  "tables": [
+    {
+      "id": "tbl_53330ddc-ac6b-40be-af8b-5d0614f5b1e4",
+      "name": "Client",
+      "label": "Client",
+      "source": "Entité Client",
+      "columns": [
+        {
+          "id": "col_678a35f3-9a4b-47d6-b85e-79dbd73803a3",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Client"
+        },
+        {
+          "id": "col_eee875ca-7db6-4a8f-81de-19ff2d97f129",
+          "name": "nom",
+          "type": "varchar",
+          "size": "120",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Client"
+        },
+        {
+          "id": "col_48f0a363-327f-44d4-85ee-34322a9918a9",
+          "name": "prenom",
+          "type": "varchar",
+          "size": "120",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Client"
+        },
+        {
+          "id": "col_c58db31a-9d3f-4937-a3f3-fb088be5011a",
+          "name": "email",
+          "type": "varchar",
+          "size": "190",
+          "nullable": false,
+          "unique": true,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Client"
+        },
+        {
+          "id": "col_f547787b-e34c-4031-acaa-af1510943607",
+          "name": "date_inscription",
+          "type": "date",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Client"
+        }
+      ]
+    },
+    {
+      "id": "tbl_a47f5328-20b9-4635-9cd4-19c4d44c46bf",
+      "name": "Commande",
+      "label": "Commande",
+      "source": "Entité Commande",
+      "columns": [
+        {
+          "id": "col_be999624-cf1a-45de-a02d-3e8a965f39d8",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Commande"
+        },
+        {
+          "id": "col_73fb0ea0-8b8d-4105-8be2-32a2fe27d897",
+          "name": "numero",
+          "type": "varchar",
+          "size": "32",
+          "nullable": false,
+          "unique": true,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Commande"
+        },
+        {
+          "id": "col_872e2951-6e9e-432c-8d61-6c0baa858714",
+          "name": "date_commande",
+          "type": "datetime",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Commande"
+        },
+        {
+          "id": "col_28322e79-2a66-44da-bc77-46f7af7408c8",
+          "name": "statut",
+          "type": "varchar",
+          "size": "20",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Commande"
+        },
+        {
+          "id": "col_75dc7920-431d-4555-9d85-4685a6376cf2",
+          "name": "total",
+          "type": "decimal",
+          "size": "10,2",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Commande"
+        },
+        {
+          "id": "col_52964ca2-c9aa-4dc5-8280-50ac8464ca9d",
+          "name": "client_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Client",
+          "fk": {
+            "entityId": "e_client",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_53330ddc-ac6b-40be-af8b-5d0614f5b1e4",
+            "tableName": "Client",
+            "columnName": "id"
+          }
+        },
+        {
+          "id": "col_396af3c6-8e24-45ae-b728-4520d6324ccf",
+          "name": "adresse_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Adresse",
+          "fk": {
+            "entityId": "e_adresse",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_3c0e0727-7de5-41b6-a541-69aa75afdd49",
+            "tableName": "Adresse",
+            "columnName": "id"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbl_193d2697-6094-4a44-9a5f-288982208252",
+      "name": "Produit",
+      "label": "Produit",
+      "source": "Entité Produit",
+      "columns": [
+        {
+          "id": "col_716d8d32-fa5a-4d0b-9291-73e2021d8060",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Produit"
+        },
+        {
+          "id": "col_09526ca3-20d5-4f32-bac0-afc4670c525b",
+          "name": "reference",
+          "type": "varchar",
+          "size": "40",
+          "nullable": false,
+          "unique": true,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Produit"
+        },
+        {
+          "id": "col_c17fdd24-9521-403f-83a1-67916193b0b0",
+          "name": "libelle",
+          "type": "varchar",
+          "size": "160",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Produit"
+        },
+        {
+          "id": "col_abc3c217-9082-4f91-a1ff-127d0a475ea0",
+          "name": "prix",
+          "type": "decimal",
+          "size": "10,2",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Produit"
+        },
+        {
+          "id": "col_95b05774-9d00-490d-898e-bb5b275d52cf",
+          "name": "stock",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Produit"
+        },
+        {
+          "id": "col_ac840366-3f85-4db5-8ffe-3f6a93e5f4b9",
+          "name": "actif",
+          "type": "boolean",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Produit"
+        },
+        {
+          "id": "col_d496e98a-88db-4d33-9fe5-7a8d47efdbb8",
+          "name": "categorie_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Categorie",
+          "fk": {
+            "entityId": "e_categorie",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_6ea1ae3f-897f-46d3-936e-10aba7c63366",
+            "tableName": "Categorie",
+            "columnName": "id"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbl_6ea1ae3f-897f-46d3-936e-10aba7c63366",
+      "name": "Categorie",
+      "label": "Categorie",
+      "source": "Entité Categorie",
+      "columns": [
+        {
+          "id": "col_f3a9b55d-198a-4672-b7e2-a8cc2cdcca8b",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Categorie"
+        },
+        {
+          "id": "col_36bfae8e-b5aa-425d-9448-889efd187370",
+          "name": "nom",
+          "type": "varchar",
+          "size": "80",
+          "nullable": false,
+          "unique": true,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Categorie"
+        },
+        {
+          "id": "col_f8bfb9ad-6956-4478-8ac1-b2c52a4f5990",
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Categorie"
+        }
+      ]
+    },
+    {
+      "id": "tbl_3c0e0727-7de5-41b6-a541-69aa75afdd49",
+      "name": "Adresse",
+      "label": "Adresse",
+      "source": "Entité Adresse",
+      "columns": [
+        {
+          "id": "col_59c0b9ce-f2f7-4f5e-8c25-29c38f49359d",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Adresse"
+        },
+        {
+          "id": "col_c71b9155-38f8-4f25-a173-45f9a9d262ef",
+          "name": "rue",
+          "type": "varchar",
+          "size": "160",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Adresse"
+        },
+        {
+          "id": "col_f2f7906a-4562-4a85-acef-8b976dfe627e",
+          "name": "code_postal",
+          "type": "varchar",
+          "size": "10",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Adresse"
+        },
+        {
+          "id": "col_5a63c6ff-97d7-4c41-8baa-207ce8b346b7",
+          "name": "ville",
+          "type": "varchar",
+          "size": "80",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Adresse"
+        },
+        {
+          "id": "col_562c1521-fe5d-410c-ade4-776b05e8e793",
+          "name": "pays",
+          "type": "varchar",
+          "size": "80",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Adresse"
+        }
+      ]
+    },
+    {
+      "id": "tbl_09034418-a56b-453b-bd77-e79568668958",
+      "name": "Contenir",
+      "label": "Contenir",
+      "source": "Association Contenir",
+      "columns": [
+        {
+          "id": "col_ff6c9c81-0916-4cf0-be8b-9596ac5636f2",
+          "name": "commande_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Commande",
+          "fk": {
+            "entityId": "e_commande",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_a47f5328-20b9-4635-9cd4-19c4d44c46bf",
+            "tableName": "Commande",
+            "columnName": "id"
+          }
+        },
+        {
+          "id": "col_41925363-68d1-4db5-b50d-67a141923795",
+          "name": "produit_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Produit",
+          "fk": {
+            "entityId": "e_produit",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_193d2697-6094-4a44-9a5f-288982208252",
+            "tableName": "Produit",
+            "columnName": "id"
+          }
+        },
+        {
+          "id": "col_045a78bd-1f07-47f3-8d48-d8fa8afd710e",
+          "name": "quantite",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Association Contenir"
+        },
+        {
+          "id": "col_ac7082ca-00d2-4717-9799-78763f1b5e2d",
+          "name": "prix_unitaire",
+          "type": "decimal",
+          "size": "10,2",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Association Contenir"
+        }
+      ]
+    }
+  ],
+  "issues": []
+}

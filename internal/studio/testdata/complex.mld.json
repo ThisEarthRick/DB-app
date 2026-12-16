@@ -1,0 +1,425 @@
+{
+  "tables": [
+    {
+      "id": "tbl_0a6cde79-c5b0-45e5-b858-5583dd6be049",
+      "name": "Fille_A",
+      "label": "Fille A",
+      "source": "Entité Fille A",
+      "columns": [
+        {
+          "id": "col_9fb40984-a1d3-4de1-bc44-0ab33bdeab89",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Fille A"
+        },
+        {
+          "id": "col_41c3b215-4155-4062-9466-277e7cb5bc0f",
+          "name": "nom",
+          "type": "varchar",
+          "size": "120",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Hérité de Parent",
+          "inherited": true
+        },
+        {
+          "id": "col_5dfed943-6a11-4c34-8681-bf78bb94d010",
+          "name": "tarif",
+          "type": "decimal",
+          "size": "1 2",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Hérité de Parent",
+          "inherited": true
+        },
+        {
+          "id": "col_cf8c9ed8-44e3-4c3a-a40e-bfdeb7816e89",
+          "name": "detail",
+          "type": "text",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Fille A"
+        },
+        {
+          "id": "col_e779ae23-99a2-41d8-bd6f-d96a3a73b580",
+          "name": "fille_b_id",
+          "type": "integer",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Fille B",
+          "fk": {
+            "entityId": "e3",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_74b43e17-c1bf-4946-b409-c9963d2b4424",
+            "tableName": "Fille_B",
+            "columnName": "id"
+          }
+        },
+        {
+          "id": "col_016731b3-5cac-43cc-953f-106716eaf17e",
+          "name": "commentaire",
+          "type": "text",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Association Portee"
+        }
+      ]
+    },
+    {
+      "id": "tbl_74b43e17-c1bf-4946-b409-c9963d2b4424",
+      "name": "Fille_B",
+      "label": "Fille B",
+      "source": "Entité Fille B",
+      "columns": [
+        {
+          "id": "col_7d803dd1-5515-44e1-883c-ad3d043ac19a",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Fille B"
+        },
+        {
+          "id": "col_1b8c6ba0-2150-4a08-984d-de73e35675a6",
+          "name": "nom",
+          "type": "varchar",
+          "size": "120",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Hérité de Parent",
+          "inherited": true
+        },
+        {
+          "id": "col_33cf10f8-6b08-4ca8-a632-cb503e91e635",
+          "name": "tarif",
+          "type": "decimal",
+          "size": "1 2",
+          "nullable": true,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Hérité de Parent",
+          "inherited": true
+        }
+      ]
+    },
+    {
+      "id": "tbl_edc052bd-0614-4117-9218-49bd0f84df47",
+      "name": "Cle_composee",
+      "label": "Cle composee",
+      "source": "Entité Cle composee",
+      "columns": [
+        {
+          "id": "col_87479f84-89ce-4802-ac2b-05dd1c6bf951",
+          "name": "code",
+          "type": "varchar",
+          "size": "36",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Entité Cle composee"
+        },
+        {
+          "id": "col_6388cb03-b05d-4c07-a1cd-38ce8f5bd428",
+          "name": "annee",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Entité Cle composee"
+        },
+        {
+          "id": "col_2f94bc0d-1849-403f-a99a-42b68e31d418",
+          "name": "cle",
+          "type": "uuid",
+          "size": "ignored",
+          "nullable": false,
+          "unique": true,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Entité Cle composee"
+        },
+        {
+          "id": "col_96ef9d7d-f48f-4576-aab3-11760c3d2668",
+          "name": "variante_code",
+          "type": "varchar",
+          "size": "36",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Variante",
+          "fk": {
+            "entityId": "e5",
+            "columnName": "code"
+          },
+          "references": {
+            "tableId": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+            "tableName": "Variante",
+            "columnName": "code"
+          }
+        },
+        {
+          "id": "col_af07b95d-f450-4ffa-91c6-526a419c50a8",
+          "name": "variante_annee",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Variante",
+          "fk": {
+            "entityId": "e5",
+            "columnName": "annee"
+          },
+          "references": {
+            "tableId": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+            "tableName": "Variante",
+            "columnName": "annee"
+          }
+        },
+        {
+          "id": "col_0faeb5dd-1742-438c-a202-ba5fd1f79269",
+          "name": "variante_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Variante",
+          "fk": {
+            "entityId": "e5",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+            "tableName": "Variante",
+            "columnName": "id"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+      "name": "Variante",
+      "label": "Variante",
+      "source": "Entité Variante",
+      "columns": [
+        {
+          "id": "col_0d1872a6-67f2-4e9c-b8f1-4e89b5c7470d",
+          "name": "code",
+          "type": "varchar",
+          "size": "36",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Hérité de Cle composee",
+          "inherited": true,
+          "fk": {
+            "entityId": "e4",
+            "columnName": "code"
+          },
+          "references": {
+            "tableId": "tbl_edc052bd-0614-4117-9218-49bd0f84df47",
+            "tableName": "Cle_composee",
+            "columnName": "code"
+          }
+        },
+        {
+          "id": "col_1d3a30e1-ca93-49cc-ad8d-02f3facb8471",
+          "name": "annee",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Hérité de Cle composee",
+          "inherited": true,
+          "fk": {
+            "entityId": "e4",
+            "columnName": "annee"
+          },
+          "references": {
+            "tableId": "tbl_edc052bd-0614-4117-9218-49bd0f84df47",
+            "tableName": "Cle_composee",
+            "columnName": "annee"
+          }
+        },
+        {
+          "id": "col_a2d8a6c5-4ebe-4e9a-9ad1-a096a2b71fce",
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": true,
+          "source": "Entité Variante"
+        }
+      ]
+    },
+    {
+      "id": "tbl_f2e1804b-4e56-4ba4-9437-6b5da205ae49",
+      "name": "Lien_multiple",
+      "label": "Lien multiple",
+      "source": "Association Lien multiple",
+      "columns": [
+        {
+          "id": "col_6d9a5cca-a706-41a2-b326-4f465d365c43",
+          "name": "cle_composee_code",
+          "type": "varchar",
+          "size": "36",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Cle composee",
+          "fk": {
+            "entityId": "e4",
+            "columnName": "code"
+          },
+          "references": {
+            "tableId": "tbl_edc052bd-0614-4117-9218-49bd0f84df47",
+            "tableName": "Cle_composee",
+            "columnName": "code"
+          }
+        },
+        {
+          "id": "col_93f79860-a275-47a5-9f0f-19ec3880ef7e",
+          "name": "cle_composee_annee",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Cle composee",
+          "fk": {
+            "entityId": "e4",
+            "columnName": "annee"
+          },
+          "references": {
+            "tableId": "tbl_edc052bd-0614-4117-9218-49bd0f84df47",
+            "tableName": "Cle_composee",
+            "columnName": "annee"
+          }
+        },
+        {
+          "id": "col_3782a85c-89e8-4f46-89a8-80edc81d9c5d",
+          "name": "fille_a_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": true,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Fille A",
+          "fk": {
+            "entityId": "e2",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_0a6cde79-c5b0-45e5-b858-5583dd6be049",
+            "tableName": "Fille_A",
+            "columnName": "id"
+          }
+        },
+        {
+          "id": "col_28fc2165-0a1f-4288-ae46-c8c8984ad87e",
+          "name": "variante_code",
+          "type": "varchar",
+          "size": "36",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Variante",
+          "fk": {
+            "entityId": "e5",
+            "columnName": "code"
+          },
+          "references": {
+            "tableId": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+            "tableName": "Variante",
+            "columnName": "code"
+          }
+        },
+        {
+          "id": "col_79d062ba-22fb-4345-9e21-1e270d8a1f8c",
+          "name": "variante_annee",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Variante",
+          "fk": {
+            "entityId": "e5",
+            "columnName": "annee"
+          },
+          "references": {
+            "tableId": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+            "tableName": "Variante",
+            "columnName": "annee"
+          }
+        },
+        {
+          "id": "col_45771129-fab0-4e56-b997-20497902675f",
+          "name": "variante_id",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": true,
+          "autoIncrement": false,
+          "source": "Clé étrangère vers Variante",
+          "fk": {
+            "entityId": "e5",
+            "columnName": "id"
+          },
+          "references": {
+            "tableId": "tbl_5de7f213-703e-4e79-b32f-ff0c8ab0a21f",
+            "tableName": "Variante",
+            "columnName": "id"
+          }
+        },
+        {
+          "id": "col_ed86da77-932e-48eb-b5e1-2ea67c9916ad",
+          "name": "quantite",
+          "type": "integer",
+          "nullable": false,
+          "unique": false,
+          "primary": false,
+          "autoIncrement": false,
+          "source": "Association Lien multiple"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "level": "error",
+      "message": "L'association « Vers abstrait » ne peut pas être portée par l'entité abstraite « Parent ».",
+      "nodeId": "as4"
+    }
+  ]
+}

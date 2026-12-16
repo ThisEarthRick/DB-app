@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCD/MLD Studio</title>
+    <meta name="description" content="Modélisation de bases de données : MCD, MLD et script SQL." />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('mcd-mld-theme');
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            document.documentElement.dataset.theme = savedTheme;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="app">
+        <div id="topbar"></div>
+        <main class="workspace" id="workspace"></main>
+        <input id="fileInput" type="file" accept=".loo,.json,.sql,application/json,text/plain" class="hidden-input" />
+        <div id="toast"></div>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

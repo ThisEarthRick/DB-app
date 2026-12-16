@@ -1,0 +1,94 @@
+# MCD/MLD Studio
+
+MCD/MLD Studio is a small desktop app for data models. It runs a local server and opens its interface in your browser. You can draw MCD and MLD models, import `.loo` and `.json` schemas or `.sql` scripts, and export `.loo` files and SQL scripts.
+
+## Download
+
+1. Open the release page: <https://github.com/ThisEarthRick/DB-app/releases>.
+2. Download the archive for your system:
+   - Linux: `mcd-mld-studio-linux.tar.gz`
+   - macOS: `mcd-mld-studio-macos.zip`
+   - Windows: `mcd-mld-studio-windows.zip`
+3. If the release page has no files, open <https://github.com/ThisEarthRick/DB-app>, select **Code > Download ZIP**, and build the app from source.
+
+Source builds need Go 1.22 or newer.
+
+## Linux
+
+### Use a released archive
+
+1. Download `mcd-mld-studio-linux.tar.gz`.
+2. Open a terminal in the download folder.
+3. Extract the archive: `tar -xzf mcd-mld-studio-linux.tar.gz`
+4. Make the app executable: `chmod +x mcd-mld-studio`
+5. Start the app: `./mcd-mld-studio`
+
+The app opens in your browser. To add the app menu entry, icon, and `.loo` and `.sql` file associations, run `./scripts/install-linux.sh` from the source folder. Then open **MCD/MLD Studio** from your app menu.
+
+### Build from source
+
+1. Download and extract the source.
+2. Open a terminal in the source folder.
+3. Run `./scripts/install-linux.sh`.
+
+This builds the app and installs it for your user. Then open **MCD/MLD Studio** from your app menu. To build only, run `./scripts/package-linux.sh`. The binary is in `dist/linux/mcd-mld-studio`.
+
+## macOS
+
+### Use a released archive
+
+1. Download `mcd-mld-studio-macos.zip`.
+2. Open the zip file. This creates `MCD-MLD Studio.app`.
+3. Move `MCD-MLD Studio.app` to your Applications folder.
+4. Open `MCD-MLD Studio.app` from Applications.
+5. If macOS blocks the app, right-click or Control-click the app, choose **Open**, then choose **Open** again.
+
+The app starts a local server and opens the interface in your browser.
+
+### Build from source
+
+1. Download and extract the source.
+2. Open a terminal in the source folder.
+3. Run `./scripts/package-macos.sh`.
+4. Open the app: `open "dist/MCD-MLD Studio.app"`.
+
+To install it, move `dist/MCD-MLD Studio.app` to your Applications folder.
+
+## Windows
+
+### Use the released archive
+
+1. Download `mcd-mld-studio-windows.zip`.
+2. Open the zip file and extract `mcd-mld-studio.exe`.
+3. Double-click `mcd-mld-studio.exe`.
+4. If Windows shows a security warning, select **More info**, then **Run anyway**.
+
+The app starts a local server and opens the interface in your browser.
+
+### Install with a Start Menu shortcut
+
+1. Download and extract the source.
+2. Open PowerShell in the source folder.
+3. Run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
+```
+
+This installs the app, adds a Start Menu shortcut, and registers `.loo` and `.sql` file associations. Then open **MCD/MLD Studio** from the Start Menu. If the built exe is missing, the script needs Go 1.22 or newer to build it.
+
+## Build release archives
+
+Run `./scripts/package-release.sh` in the source folder. It builds all three releases and writes them to `dist/release/`:
+
+- `mcd-mld-studio-linux.tar.gz`
+- `mcd-mld-studio-macos.zip`
+- `mcd-mld-studio-windows.zip`
+
+## Stop the app and find your data
+
+Click **Quitter** in the top bar to stop the local server. The app saves your work automatically. Your data stays on your computer:
+
+- **Linux:** `~/.config/mcd-mld-studio/mcd-mld-studio.json`
+- **macOS:** `~/Library/Application Support/mcd-mld-studio/mcd-mld-studio.json`
+- **Windows:** `%APPDATA%\mcd-mld-studio\mcd-mld-studio.json`
