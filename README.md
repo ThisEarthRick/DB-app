@@ -79,11 +79,13 @@ This installs the app, adds a Start Menu shortcut, and registers `.loo` and `.sq
 
 ## Build release archives
 
-Run `./scripts/package-release.sh` in the source folder. It builds all three releases and writes them to `dist/release/`:
+Push a version tag such as `v0.1.0`. GitHub Actions runs `.github/workflows/release.yml`, builds the three archives, and adds them to the release page:
 
 - `mcd-mld-studio-linux.tar.gz`
 - `mcd-mld-studio-macos.zip`
 - `mcd-mld-studio-windows.zip`
+
+To build them on your computer, run `./scripts/package-release.sh` in the source folder. It writes the archives to `dist/release/`.
 
 ## Stop the app and find your data
 
