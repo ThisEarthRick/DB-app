@@ -15,15 +15,20 @@ Source builds need Go 1.22 or newer.
 
 ## Linux
 
-### Use a released archive
+### Debian and Ubuntu (recommended)
+
+1. Download `mcd-mld-studio-linux.deb`.
+2. Double-click the file to open it with your software installer, then click **Install**.
+3. Open **MCD/MLD Studio** from your app menu.
+
+### Other Linux systems
 
 1. Download `mcd-mld-studio-linux.tar.gz`.
-2. Open a terminal in the download folder.
-3. Extract the archive: `tar -xzf mcd-mld-studio-linux.tar.gz`
-4. Make the app executable: `chmod +x mcd-mld-studio`
-5. Start the app: `./mcd-mld-studio`
+2. Extract the archive.
+3. Double-click `install-linux.sh` and choose **Run**, or run `./install-linux.sh` in a terminal.
+4. Open **MCD/MLD Studio** from your app menu.
 
-The app opens in your browser. To add the app menu entry, icon, and `.loo` and `.sql` file associations, run `./scripts/install-linux.sh` from the source folder. Then open **MCD/MLD Studio** from your app menu.
+`install-linux.sh` installs the app for your user. It adds the icon, the app menu entry, and the `.loo` and `.sql` file associations. To remove the app, run `uninstall-linux.sh` from the extracted folder.
 
 ### Build from source
 
@@ -79,8 +84,9 @@ This installs the app, adds a Start Menu shortcut, and registers `.loo` and `.sq
 
 ## Build release archives
 
-Push a version tag such as `v0.1.0`. GitHub Actions runs `.github/workflows/release.yml`, builds the three archives, and adds them to the release page:
+Push a version tag such as `v0.1.0`. GitHub Actions runs `.github/workflows/release.yml`, builds the packages, and adds them to the release page:
 
+- `mcd-mld-studio-linux.deb`
 - `mcd-mld-studio-linux.tar.gz`
 - `mcd-mld-studio-macos.zip`
 - `mcd-mld-studio-windows.zip`

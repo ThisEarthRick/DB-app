@@ -25,11 +25,14 @@ jobs:
 
       - name: Build release archives
         run: ./scripts/package-release.sh
+        env:
+          VERSION: ${{ github.ref_name }}
 
       - name: Upload archives to GitHub release
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            dist/release/mcd-mld-studio-linux.deb
             dist/release/mcd-mld-studio-linux.tar.gz
             dist/release/mcd-mld-studio-macos.zip
             dist/release/mcd-mld-studio-windows.zip
