@@ -5,8 +5,9 @@ MCD/MLD Studio is a small desktop app for data models. It runs a local server an
 ## Download
 
 1. Open the release page: <https://github.com/ThisEarthRick/DB-app/releases>.
-2. Download the archive for your system:
-   - Linux: `mcd-mld-studio-linux.tar.gz`
+2. Download the file for your system:
+   - Linux (Debian, Ubuntu): `mcd-mld-studio-linux.deb`
+   - Linux (other): `mcd-mld-studio-linux.tar.gz`
    - macOS: `mcd-mld-studio-macos.zip`
    - Windows: `mcd-mld-studio-windows.zip`
 3. If the release page has no files, open <https://github.com/ThisEarthRick/DB-app>, select **Code > Download ZIP**, and build the app from source.
@@ -61,7 +62,17 @@ To install it, move `dist/MCD-MLD Studio.app` to your Applications folder.
 
 ## Windows
 
-### Use the released archive
+### Install the app (recommended)
+
+1. Download `mcd-mld-studio-windows.zip`.
+2. Open the zip file and extract all files to a folder.
+3. Double-click `install-windows.bat`.
+4. If Windows shows a security warning, select **More info**, then **Run anyway**.
+5. Open **MCD/MLD Studio** from the Start Menu.
+
+`install-windows.bat` installs the app for your user. It adds the Start Menu shortcut and registers the `.loo` and `.sql` file associations. To remove the app, double-click `uninstall-windows.bat` from the extracted folder.
+
+### Run without installing
 
 1. Download `mcd-mld-studio-windows.zip`.
 2. Open the zip file and extract `mcd-mld-studio.exe`.
@@ -70,7 +81,7 @@ To install it, move `dist/MCD-MLD Studio.app` to your Applications folder.
 
 The app starts a local server and opens the interface in your browser.
 
-### Install with a Start Menu shortcut
+### Build from source
 
 1. Download and extract the source.
 2. Open PowerShell in the source folder.
@@ -80,7 +91,7 @@ The app starts a local server and opens the interface in your browser.
 powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
 ```
 
-This installs the app, adds a Start Menu shortcut, and registers `.loo` and `.sql` file associations. Then open **MCD/MLD Studio** from the Start Menu. If the built exe is missing, the script needs Go 1.22 or newer to build it.
+This builds the app if needed, then installs it for your user with a Start Menu shortcut. If the built exe is missing, the script needs Go 1.22 or newer to build it.
 
 ## Build release archives
 

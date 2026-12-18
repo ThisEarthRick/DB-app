@@ -1,9 +1,13 @@
 $ErrorActionPreference = 'Stop'
 
-$Root = Split-Path -Parent $PSScriptRoot
+$Here = $PSScriptRoot
+$Root = Split-Path -Parent $Here
+$Bundled = Join-Path $Here 'mcd-mld-studio.exe'
 $Source = Join-Path $Root 'dist\windows\mcd-mld-studio.exe'
 
-if (-not (Test-Path -LiteralPath $Source)) {
+if (Test-Path -LiteralPath $Bundled) {
+    $Source = $Bundled
+} elseif (-not (Test-Path -LiteralPath $Source)) {
     $Go = Get-Command go -ErrorAction SilentlyContinue
     if (-not $Go) {
         throw "Missing $Source. Build it first with scripts\package-windows.sh, or install Go."

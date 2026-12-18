@@ -22,7 +22,10 @@ tar -czf "$out/mcd-mld-studio-linux.tar.gz" \
   mcd-mld-studio mcd-mld-studio.desktop mcd-mld-studio.svg mcd-mld-studio.xml \
   install-linux.sh uninstall-linux.sh
 (cd dist && zip -qr "release/mcd-mld-studio-macos.zip" "MCD-MLD Studio.app")
-zip -qj "$out/mcd-mld-studio-windows.zip" dist/windows/mcd-mld-studio.exe
+zip -qj "$out/mcd-mld-studio-windows.zip" \
+  dist/windows/mcd-mld-studio.exe \
+  scripts/install-windows.ps1 scripts/uninstall-windows.ps1 \
+  scripts/install-windows.bat scripts/uninstall-windows.bat
 
 echo "Built release archives in $out:"
 for file in "$out"/*; do
