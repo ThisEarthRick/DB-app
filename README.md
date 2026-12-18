@@ -22,12 +22,25 @@ Source builds need Go 1.22 or newer.
 2. Double-click the file to open it with your software installer, then click **Install**.
 3. Open **MCD/MLD Studio** from your app menu.
 
+To install from a terminal, run this command in the download folder:
+
+```bash
+sudo apt install ./mcd-mld-studio-linux.deb
+```
+
 ### Other Linux systems
 
 1. Download `mcd-mld-studio-linux.tar.gz`.
 2. Extract the archive.
-3. Double-click `install-linux.sh` and choose **Run**, or run `./install-linux.sh` in a terminal.
+3. Double-click `install-linux.sh` and choose **Run**.
 4. Open **MCD/MLD Studio** from your app menu.
+
+To extract and install from a terminal, run these commands in the download folder:
+
+```bash
+tar -xzf mcd-mld-studio-linux.tar.gz
+./install-linux.sh
+```
 
 `install-linux.sh` installs the app for your user. It adds the icon, the app menu entry, and the `.loo` and `.sql` file associations. To remove the app, run `uninstall-linux.sh` from the extracted folder.
 
